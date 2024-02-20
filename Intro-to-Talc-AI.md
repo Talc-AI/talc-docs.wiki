@@ -14,6 +14,8 @@ Talc provides the tooling to generate custom synthetic datasets that matches you
 pip install talc
 ```
 
+We're using python 3.11. If you're using Mac, use pip3 here.
+
 #### 2. Add your API Key
 
 ```bash
