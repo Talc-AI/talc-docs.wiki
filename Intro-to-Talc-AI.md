@@ -4,7 +4,7 @@ LLM applications often require custom datasets to develop and improve outputs. T
 
 Historically this has been done with human labelers, but humans are slow and often incorrect.
 
-Talc provides the tooling to generate custom synthetic data that matches your specifications, and use those datasets to reliably test your AI.
+Talc provides the tooling to generate custom synthetic datasets that matches your specifications, and use those datasets to reliably test your AI.
 
 ## Quick Start
 ### Install & Setup
@@ -27,14 +27,12 @@ Talc generates test sets using a knowledge base provided by the user. The knowle
 The simplest way to get started with Talc is to generate a test set based on a folder containing your knowledge base files:
 
 ```bash
-talc generate --kb ./example_dir --name test_dataset --save_csv
+talc generate --file ./example_directory --out myResults.csv --dataset_name "myDemoRun"
 ```
 
-This process will generate a set of test questions across the provided directory. The resulting questions are saved to Talc, and downloaded in the form of a CSV file that can be used to evaluate your service.
+This process will generate a set of test questions across the provided document(s). The resulting questions are saved to Talc, and downloaded in the form of a CSV file that can be used to evaluate your service.
 
-The Talc API provides additional features such as providing sample data, grading rubrics, configuring for known failure modes and more.
 
-For a full set of arguments to the generate command, see the full documentation (WIP).
 
 ### Running tests
 
