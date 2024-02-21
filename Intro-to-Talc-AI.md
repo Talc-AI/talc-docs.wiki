@@ -24,7 +24,7 @@ export TALC_API_KEY=<YOUR_API_KEY_HERE>
 
 #### 3. Generate a test set
 ```bash
-talc generate --file ./example_directory --out myResults.csv --dataset_name "myDemoRun" --generation_modes "simple"
+talc generate --in_file ./example_directory --out_file myResults.csv --dataset_name "myDemoRun" --generation_modes "simple"
 ```
 Arguments:
 
@@ -44,12 +44,12 @@ What is the capital of California, Sacramento, San Francisco
 #### 5. Pass in your new CSV file to Talc by running the following:
 
 ```bash
-talc upload-and-grade --csv question_set_with_answers.csv
+talc upload-and-grade --in_file question_set_with_answers.csv --out_file graded_answers.csv
 ```
 
 `--csv` specifies the name of the file you want your results to be in.
 
-That's it! Your results are now in the `question_set_with_answers.csv` file.
+That's it! Your results are now in the `graded_answers.csv` file.
 
 For a full set of arguments to the generate command, see the full documentation (WIP).
 
