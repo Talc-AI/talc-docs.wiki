@@ -1,8 +1,8 @@
 # What Talc Does
 
-LLM applications often require custom datasets to develop and test outputs. This is relevant not only during the training and tuning process of creating a model, but also during the software development cycle for feedback and testing on new changes.
+The Talc CLI allows you to generate test sets for any Q&A application, then run those test sets against your application to test performance.
 
-Talc provides the tooling to generate custom synthetic datasets that matches your specifications, and use those datasets to reliably test your AI.
+With a single command you can generate hundreds of question/answer pairs about any topic, based on your own knowledge base. You can grade these questions on factuality, tone, and hallucination.
 
 # Quick Start
 ## Install & Setup
