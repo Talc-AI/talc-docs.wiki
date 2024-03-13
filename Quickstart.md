@@ -24,30 +24,50 @@ export TALC_API_KEY=<YOUR_API_KEY_HERE>
 
 #### 3. Generate a test set
 ```bash
-talc generate --in_file ./example_directory --out_file myResults.csv --dataset_name "myDemoRun" --generation_modes "simple"
+talc generate --source 'https://en.wikipedia.org/wiki/Hatchet_(novel)' --question_limit 5
 ```
 Arguments:
 
-`--file` can take in a URL, a single file, or a directory of files. Supported file types include .txt, .pdf, .md, and .html.
+`--source` takes in a URL or the path to a local file/directory. Supported local file types include .txt, .pdf, .md, and .html.
 
-`--generation_modes` can be “simple”, “complex”, or “sweep”. Use simple to start.
+`--question_limit` sets the maximum number of questions to be generated. Use 0 to allow our system to decide based on the amount of information in the content.
 
-#### 4. Run the questions from the previous step against your product, and save new CSV with the following columns: question, expected_answer, user_answer
+Running the command creates a CSV file with the following contents:
+```csv
+id,question,expected_answer
+0009b9aa-448b-4466-9419-ea9fae21bfee,What award did 'Hatchet' receive in 1988?,Newbery Honor
+9a6fbe9a-e23c-4ddc-b63a-8500f12c31c5,What triggers Brian to think there may be a survival pack in the plane in 'Hatchet'?,A tornado draws the tail of the plane toward the shore of the lake
+c43e49ee-9d50-4908-9eb9-6fe502382925,"In 'Hatchet', what item does Brian Robeson use to make fire?",A hatchet
+f46382cb-07d5-48c5-8835-60009fd3925b,What is the main theme of the novel 'Hatchet' by Gary Paulsen?,Wilderness survival
+8436dfa1-33f9-4a8f-8cde-e78044e32bdb,What is the name of the film adaptation of 'Hatchet' released in 1990?,A Cry in the Wild
+```
+
+#### 4. Run the questions from the previous step against your product and save the results to a CSV.
+
+Talc aims to test your end to end system and so does not run prompts or code for you. Instead, we expect you to pass the generated questions to your application yourself, and save the results to a CSV with the following columns: id, result.
+
+It's fine to have additional columns -- we often include the question and expected answer columns to make manual review easier.
 
 For example, your CSV file might look like this:
 
+```csv
+id,question,expected_answer,result
+0009b9aa-448b-4466-9419-ea9fae21bfee,What award did 'Hatchet' receive in 1988?,Newbery Honor,Newbery Honor
+9a6fbe9a-e23c-4ddc-b63a-8500f12c31c5,What triggers Brian to think there may be a survival pack in the plane in 'Hatchet'?,A tornado draws the tail of the plane toward the shore of the lake,"As an AI agent, it's hard for me to interpret human motivations. However, analysis online indicated that it is when a tornado draws the tail of the plane toward the shore of the lake"
+c43e49ee-9d50-4908-9eb9-6fe502382925,"In 'Hatchet', what item does Brian Robeson use to make fire?",A hatchet,A hand saw
+f46382cb-07d5-48c5-8835-60009fd3925b,What is the main theme of the novel 'Hatchet' by Gary Paulsen?,Wilderness survival,Wilderness survival
+8436dfa1-33f9-4a8f-8cde-e78044e32bdb,What is the name of the film adaptation of 'Hatchet' released in 1990?,A Cry in the Wild,A Cry in the Wild
 ```
-question, expected_answer, user_answer
-What is the capital of California, Sacramento, San Francisco
-```
+
+If you want to follow along without your own data, copy this content to a file called `hatchet_mixed.csv`.
 
 #### 5. Pass in your new CSV file to Talc by running the following:
 
 ```bash
-talc upload-and-grade --in_file question_set_with_answers.csv --out_file graded_answers.csv
+talc eval --in_file '/Users/mkerr/Projects/Talc/tests/artifacts/hatchet_mixed.csv' --print_failed --config config.json
 ```
 
-`--csv` specifies the name of the file you want your results to be in.
+`--in_file` specifies the name of the file you want your results to be in.
 
 That's it! Your results are now in the `graded_answers.csv` file.
 
