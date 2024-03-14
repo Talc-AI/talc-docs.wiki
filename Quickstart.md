@@ -42,11 +42,20 @@ f46382cb-07d5-48c5-8835-60009fd3925b,What is the main theme of the novel 'Hatche
 8436dfa1-33f9-4a8f-8cde-e78044e32bdb,What is the name of the film adaptation of 'Hatchet' released in 1990?,A Cry in the Wild
 ```
 
+`id` is an identifier for each test case used when submitting the answers for grading or when reporting issues with question generation.
+`question` is the test case to be run against your system or model.
+`expected_answer` is a reference answer that tries to provide a minimal baseline answer. This is used in some grading, but is mostly helpful as a reference in manual review.
+
+If you instead wanted to generate a question set with a local file or directory, you could run the command:
+```bash
+talc generate --source './huckleberryfinn.md' --question_limit 5
+```
+
 #### 4. Run the questions from the previous step against your product and save the results to a CSV.
 
-Talc aims to test your end to end system and so does not run prompts or code for you. Instead, we expect you to pass the generated questions to your application yourself, and save the results to a CSV with the following columns: id, result.
+Talc aims to test your end to end system and so does not run prompts or code for you. Instead, we expect you to pass the generated questions to your application yourself, and save the results to a CSV with an `id` and `result` column.
 
-It's fine to have additional columns -- we often include the question and expected answer columns to make manual review easier.
+Additional columns will be ignored -- we often include the question and expected answer columns to make manual review easier.
 
 For example, your CSV file might look like this:
 
@@ -64,18 +73,18 @@ If you want to follow along without your own data, copy this content to a file c
 #### 5. Pass in your new CSV file to Talc by running the following:
 
 ```bash
-talc eval --in_file '/Users/mkerr/Projects/Talc/tests/artifacts/hatchet_mixed.csv' --print_failed --config config.json
+talc eval --in_file './hatchet_mixed.csv' --print_failed --config config.json
 ```
 
 `--in_file` specifies the name of the file you want your results to be in.
 
-That's it! Your results are now in the `graded_answers.csv` file.
+That's it! Your results should be printed out to the terminal.
 
-For a full set of arguments to the generate command, see the full documentation (WIP).
+For a full set of arguments to the generate command, see the full documentation or use the `--help` flag.
 
 ### Github Actions Integration
 
-You can use the Talc CLI as part of a Github Action workflow or any other CI system -- you'll just need to support the step of testing the Talc scenarios against your application. For more on Github Actions, see docs.github.com/en/actions/quickstart
+You can use the Talc CLI as part of a Github Action workflow or any other CI system -- you'll need to support the step of testing the Talc scenarios against your application. For more on Github Actions, see docs.github.com/en/actions/quickstart
 
 ## Data Privacy
 
