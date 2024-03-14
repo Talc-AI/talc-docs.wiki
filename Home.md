@@ -6,6 +6,6 @@ This can also be used to create synthetic data for fine tuning an AI application
 
 You can find more information about the company [on our website](https://talc.ai). 
 
-If you're looking for our Q&A evals tool, [try the quickstart](https://github.com/Talc-AI/talc-docs/wiki/Intro-to-Talc-AI).
+If you're looking for our Q&A evals tool, [try the quickstart](https://github.com/Talc-AI/talc-docs/wiki/1.-Quickstart).
 
 For synthetic training data (still in private beta), [reach out to the team](mailto:max@talc.ai).
