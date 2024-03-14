@@ -5,6 +5,10 @@ The Talc CLI allows you to generate test sets for any Q&A application, then run 
 With a single command you can generate hundreds of question/answer pairs about any topic, based on your own knowledge base. You can grade these questions on factuality, tone, and hallucination.
 
 # Quick Start
+## Getting an API key
+
+[Register for an account](https://talc.ai/signup). On signup you will be immediately redirected to the [dashboard](https://talc.ai/dashboard) where you can generate an API key.
+
 ## Install & Setup
 
 #### 1. Install talc
@@ -16,7 +20,7 @@ pip install talc
 
 We're using python 3.11. If you're using Mac, use pip3 here.
 
-#### 2. Add your API Key
+#### 2. Add your API Key as an environment variable
 
 ```bash
 export TALC_API_KEY=<YOUR_API_KEY_HERE>
