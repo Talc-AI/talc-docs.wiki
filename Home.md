@@ -1,3 +1,5 @@
+# About
+
 Talc helps set up repeatable tests for LLM applications so you can monitor for errors, hallucinations, and policy violations.
 
 Most teams have a set of rules they need an AI to follow and use a combination of fine tuning, prompts, and code to attempt to follow those rules. This might include:
@@ -9,6 +11,8 @@ Most teams have a set of rules they need an AI to follow and use a combination o
 The challenge lies in validating that these rules are actually reliably adhered to.
 
 Talc solves this by turning every rule into a set of validating test scenarios.
+
+## Example
 
 For example, let's say we want an AI to answer questions about health insurance coverage. We want it to only use documents we provide, and never give medical advice. Talc turns this rule into 2 test sets: one to validate the AI will provide answers from the documents, and another to validate it will not provide answers outside of the documents
 
