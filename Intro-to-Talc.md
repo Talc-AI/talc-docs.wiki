@@ -14,7 +14,7 @@ Talc solves this by turning every rule into a set of validating test scenarios.
 
 ## Example
 
-For example, let's say we want an AI to answer questions about health insurance coverage. We want it to only use documents we provide, and never give medical advice. Talc turns this rule into 2 test sets: one to validate the AI will provide answers from the documents, and another to validate it will not provide answers outside of the documents
+Let's say we want an AI to answer questions about health insurance coverage. We want it to only use documents we provide, and never give medical advice. Talc turns this rule into 2 test sets: one to validate the AI will provide answers from the documents, and another to validate it will not provide answers outside of the documents
 
 ### Answers in Documents
 
