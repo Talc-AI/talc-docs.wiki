@@ -25,3 +25,18 @@ The config file looks like this:
             }
         }
     }
+
+Notice that the configuration takes a knowledge_bases argument. This is because data generation is done in two steps:
+
+1) Transforming an input source (ie. files, websites) into a knowledge base, and 
+2) Creating a dataset from a given knowledge base.
+
+Both 1 and 2 are done by default in the generate command, but can be split up with use of the config. This allows for tweaking of dataset properties without re-ingesting the same knowledge base.
+
+In order to upload a knowledge base alone, use the `talc upload-kb`. For example,
+
+`talc upload-kb --source "www.wikipedia.com/golden_state_warriors"`
+
+The command will return a knowledge base ID when it's done running.
+
+TODO: Max details about config file here.
