@@ -22,4 +22,6 @@ The config file looks like this:
                     "Questions should be clear and concise.",
                     "Questions should never refer to 'the text', 'the article', or similar. If the source is a particular standard it's acceptable to refer to the standard by name, e.g, 'under ssap 21...'. Otherwise, questions should be answerable without the text."
                 ]
-            },
+            }
+        }
+    }
